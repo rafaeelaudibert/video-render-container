@@ -1,5 +1,5 @@
 {
-  "name": "lifemap-render",
+  "name": "video-render-container",
   "private": true,
   "type": "module",
   "description": "Makes the paid videos: a headless browser plays a year frame by frame and ffmpeg encodes it.",

@@ -22,5 +22,5 @@ jobs:
           platforms: linux/amd64
           push: true
           tags: |
-            ghcr.io/rafaeelaudibert/lifemap-render:${{ github.sha }}
-            ghcr.io/rafaeelaudibert/lifemap-render:main
+            ghcr.io/rafaeelaudibert/video-render-container:${{ github.sha }}
+            ghcr.io/rafaeelaudibert/video-render-container:main

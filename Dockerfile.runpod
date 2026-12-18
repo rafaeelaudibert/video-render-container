@@ -1,0 +1,26 @@
+# The renderer for a host with an NVIDIA graphics card, as a Runpod Serverless (queue) worker.
+# Same Node, Chromium and ffmpeg as the Dockerfile beside it, plus Runpod's Python worker, which
+# takes jobs from the queue and hands each to runpod-job.mjs. Build for linux/amd64.
+FROM node:22-bookworm-slim
+
+# libvulkan1 and libegl1 are how Chromium reaches the card; the driver itself comes from the host.
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends \
+    chromium ffmpeg fonts-liberation ca-certificates libvulkan1 libegl1 libgles2 python3 python3-pip \
+  && pip3 install --no-cache-dir --break-system-packages runpod==2.5.0 \
+  && rm -rf /var/lib/apt/lists/*
+
+# NVIDIA_DRIVER_CAPABILITIES=all asks the host for its graphics libraries, not only the compute ones.
+# Vulkan is the only way in that drew every frame correctly on Runpod's cards (EGL flashed pink).
+ENV CHROME_PATH=/usr/bin/chromium \
+    NODE_ENV=production \
+    NVIDIA_DRIVER_CAPABILITIES=all \
+    RENDER_GPU=1 \
+    RENDER_GL_FLAGS="--use-angle=vulkan --enable-features=Vulkan --ignore-gpu-blocklist --enable-gpu"
+
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+COPY render.mjs job.mjs runpod-job.mjs handler.py ./
+
+CMD ["python3", "-u", "handler.py"]

@@ -318,3 +318,7 @@ The videos are H.264 at CRF 20, up to 8 Mbit/s. To change that, edit the ffmpeg 
 | `job.mjs` | One job: asks the site what to draw, and sends the video back |
 | `server.mjs`, `Dockerfile` | Takes jobs over HTTP, without a graphics card |
 | `handler.py`, `runpod-job.mjs`, `Dockerfile.runpod` | Takes jobs from a Runpod queue, with an NVIDIA card |
+
+## Licence
+
+[MIT](LICENSE)
